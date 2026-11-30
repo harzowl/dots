@@ -31,6 +31,9 @@
         modules = [
           ./modules/system
           ./hosts/boone
+          {
+            dots.system.virtualisation.proxmox-lxc.enable = true;
+          }
         ];
       };
 
