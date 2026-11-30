@@ -1,3 +1,3 @@
 {
-  imports = [ ./lxc ];
+  imports = [ ./virtualisation ];
 }
