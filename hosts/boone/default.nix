@@ -1,1 +1,3 @@
-{ }
+{
+  imports = [ ../../profiles/server.nix ];
+}
