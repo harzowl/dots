@@ -23,17 +23,15 @@
       system = "x86_64-linux";
 
       domain = "ovowl.cc";
-      hosts = import ./hosts.nix;
     in
     {
       nixosConfigurations.boone = nixpkgs.lib.nixosSystem {
         inherit system;
+        specialArgs.mkDot = import ./lib/mkDot.nix;
+
         modules = [
-          ./modules/system
+          ./modules/sys
           ./hosts/boone
-          {
-            dots.system.virtualisation.proxmox-lxc.enable = true;
-          }
         ];
       };
 
@@ -50,7 +48,7 @@
       # Required to deploy configurations
       packages.${system}.deploy-rs = deploy-rs.packages.${system}.deploy-rs;
 
-      # Formatter
+      # Configuration formatter
       formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt;
 
       # Good to have
